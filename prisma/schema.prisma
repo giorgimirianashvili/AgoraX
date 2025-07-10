@@ -1,0 +1,56 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+model user {
+  id    String    @id @default(uuid()) @db.Uuid() // For UUID
+  identifier String @unique
+  name String
+  surname String
+  email String 
+  password String
+  product_ids String[]
+  profile_pic String
+  phone String
+  recent_activities String[]
+  total_sells Int
+  total_likes Int
+  total_prods_uploaded Int
+  total_dislikes Int
+  rating Int
+  description String
+  status String
+}
+
+model product {
+  id    String    @id @default(uuid()) @db.Uuid() // For UUID
+  identifier String @unique
+  name String
+  owner String
+  images String[]
+  price Float
+  description String
+  stars Float
+  createdAt DateTime
+  quantity Int
+  dimension_x Float
+  dimension_y Float
+  dimension_z Float
+  weight Float
+  color String
+  brand String
+  category String
+  
+}
