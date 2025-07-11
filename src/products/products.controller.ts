@@ -13,6 +13,7 @@ import {
   UploadedFiles,
   HttpStatus,
   Res,
+  UseGuards,
 } from '@nestjs/common';
 import { ProductsService } from './products.service';
 import { CreateProductDto } from './dto/create-product.dto';
@@ -26,35 +27,45 @@ import { diskStorage } from 'multer';
 import * as fs from 'fs';
 import { Response } from 'express';
 import { TPDTO } from './dto/transform-product.dto';
+import { ProductsGuard } from './products.guard';
 
 @Controller('products')
 export class ProductsController {
   constructor(private readonly productsService: ProductsService) {}
 
   @Post()
+  // @UseGuards(ProductsGuard)
   create(@Body() createProductDto: CreateProductDto) {
     return this.productsService.create(createProductDto);
   }
 
   @Get()
-  async findAll(@Res() res: Response) {
-    // return
-    const res0 = await this.productsService.findAll();
-    if (typeof res0 === 'object') {
-      res
-        .status(200)
-        .cookie('token', res0.token, {
-          httpOnly: true,
-          sameSite: 'strict',
-          secure: false,
-        })
-        .json({ response: res0.products });
-    }
+  // @UseGuards(ProductsGuard)
+  // async findAll(@Res() res: Response) {
+  //   // return
+  //   const res0 = await this.productsService.findAll();
+  //   if (typeof res0 === 'object') {
+  //     return res
+  //       .status(200)
+  //       .cookie('token', res0.token, {
+  //         httpOnly: true,
+  //         sameSite: 'strict',
+  //         secure: false,
+  //       })
+  //       .json({ response: res0.products });
+  //   }
 
-    if (res0 === undefined || res0 === 'tf?') {
-      res.status(500).json({ response: { error: 'some shit' } });
-    }
+  //   if (res0 === undefined || res0 === 'tf?') {
+  //     return res.status(500).json({});
+  //   }
+  // }
+
+    findAll() {
+    // return
+    return this.productsService.findAll();
   }
+
+
 
   @Get(':id')
   findOne(@Param('id') id: string) {
@@ -91,6 +102,7 @@ export class ProductsController {
   }
 
   @Post('/imgs')
+  @UseGuards(ProductsGuard)
   readFile() {
     const files0: string[] = fs.readdirSync('./images');
     // console.log(files0);

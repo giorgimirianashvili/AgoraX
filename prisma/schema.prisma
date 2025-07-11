@@ -19,7 +19,7 @@ model user {
   identifier String @unique
   name String
   surname String
-  email String 
+  email String @unique
   password String
   product_ids String[]
   profile_pic String

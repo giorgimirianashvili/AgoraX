@@ -14,6 +14,9 @@ import { EmailVerModule } from './email-ver/email-ver.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { ProductsModule } from './products/products.module';
 import { UserModule } from './user/user.module';
+import { LoginModule } from './login/login.module';
+import { LoginMiddleware } from './login/login.middleware';
+import { LoginController } from './login/login.controller';
 
 @Module({
   imports: [
@@ -25,6 +28,7 @@ import { UserModule } from './user/user.module';
     }),
     ProductsModule,
     UserModule,
+    LoginModule,
   ],
   controllers: [AppController],
   providers: [AppService],
@@ -32,5 +36,6 @@ import { UserModule } from './user/user.module';
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
     consumer.apply(VerMiddleware).forRoutes(VerController);
+    consumer.apply(LoginMiddleware).forRoutes(LoginController);
   }
 }

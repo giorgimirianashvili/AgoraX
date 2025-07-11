@@ -61,7 +61,6 @@ export class ProductsService {
           color: createProductDto.color,
           brand: createProductDto.brand,
           weight: createProductDto.weight,
-
         },
       });
       // Fetch the user by owner identifier, not product identifier
@@ -123,7 +122,7 @@ export class ProductsService {
         dimensions_y: res0[i].dimension_y,
         dimensions_z: res0[i].dimension_z,
         brand: res0[i].brand,
-        category: res0[i].category
+        category: res0[i].category,
       };
       producs.push(prod0);
     }

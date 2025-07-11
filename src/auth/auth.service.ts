@@ -46,7 +46,7 @@ export class AuthService {
     // console.log(rand0); // DO NOT USE TS
     // Check if hasing of bufferized identifier failed
     if (hash0 instanceof InternalServerErrorException) {
-      return 'Hashing error!'; // Refractor for good DX
+      return { success: false, message: 'Hashing error!' }; // Refractor for good DX
     }
     // Find user by identifier
     const res0 = await this.ps.user.findMany({ where: { identifier: hash0 } });
@@ -128,20 +128,38 @@ export class AuthService {
       return this.cs.get<string>('RAW_DATA');
     }
 
+    const res5 = this.enc.signWithPrivate(
+      res1.id,
+      fs.readFileSync(
+        '/Users/giorgi/Developer/quick-cash-3/back0/private.pem',
+        'utf-8',
+      ),
+      'hex',
+    );
+
     const res4: { res: string; token: string } = await firstValueFrom(res3);
     return {
-      auth_token: res4.token,
-      owner: res1.identifier,
-      accesstoken: this.jwts.sign(
-        { payload: createAuthDto.email },
-        {
-          privateKey: fs.readFileSync(
-            '/Users/giorgi/Developer/quick-cash-3/back0/private.pem',
-            'utf-8',
-          ),
-        },
-      ),
+      forBody: {
+        success: true,
+
+        owner: res1.identifier, // I need this for something else
+      },
+      forHeaders: {
+        auth_token: res4.token,
+        csrf: res5,
+        accesstoken: this.jwts.sign(
+          { payload: createAuthDto.email },
+          {
+            privateKey: fs.readFileSync(
+              '/Users/giorgi/Developer/quick-cash-3/back0/private.pem',
+              'utf-8',
+            ),
+          },
+        ),
+      },
     };
+
+    
     // return `User ${res2.name, res2.surname} was successfully created now verify the `; // Refractor for good DX
   }
 
@@ -149,25 +167,61 @@ export class AuthService {
     return await this.ps.user.findMany();
   }
 
-
-  async saveimg(file: Express.Multer.File, body: {owner: string, accesstoken: string, auth_token: string}){
+  async saveimg(file: Express.Multer.File, body: { owner: string }) {
     const extension: string = path.extname(file.originalname);
     const name0 = await this.enc.createSha256(file.originalname);
-    if(name0 instanceof InternalServerErrorException){
+    if (name0 instanceof InternalServerErrorException) {
       return name0;
     }
     const name1: string = body.owner + extension;
     console.log(body.owner);
-    await this.ps.user.update({where: {identifier: body.owner}, data: {
-      profile_pic: name1
-    }});
+    await this.ps.user.update({
+      where: { identifier: body.owner },
+      data: {
+        profile_pic: name1,
+      },
+    });
     console.log(name1);
-    console.log(path.join("./images", file.originalname))
-    console.log(path.join("./images", name1))
-    return fs.renameSync(path.join("./images", file.originalname), path.join("./images", name1));
+    console.log(path.join('./images', file.originalname));
+    console.log(path.join('./images', name1));
+    fs.renameSync(
+      path.join('./images', file.originalname),
+      path.join('./images', name1),
+    );
+    return { status: 'ok' };
   }
-  findOne(id: number) {
-    return `This action returns a #${id} auth`;
+//     interface Seller {
+//   id: string;
+//   name: {
+//     name: string;
+//     surname: string;
+//   };
+//   profilepic: string;
+//   phone: string;
+//   totalSells: number;
+//   totalUploads: number;
+//   totalLikes: number;
+//   totalDislikes: number;
+//   totalProducts: number;
+// }
+  async findOne(id: string) {
+    const res0 = await this.ps.user.findMany({where: {identifier: id}});
+    if(res0.length === 0){
+      return {status: "not ok"};
+
+    }
+    const res1 = res0[0];
+    return {
+      id: res1.id,
+      name: {name: res1.name, surname: res1.surname},
+      profilepic: res1.profile_pic,
+      phone: res1.phone,
+      totalSells: res1.total_sells,
+      totalUploads: res1.total_prods_uploaded,
+      totalLikes: res1.total_likes,
+      totalDislikes: res1.total_dislikes,
+      totalProducts: res1.total_prods_uploaded
+    }
   }
 
   update(id: number, updateAuthDto: UpdateAuthDto) {

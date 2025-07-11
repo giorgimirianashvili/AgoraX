@@ -22,7 +22,12 @@ async function bootstrap() {
   // await app.register(cookie)
   app.useGlobalPipes(new ValidationPipe());
   app.use(cookieParser());
-  app.enableCors();
+  app.enableCors({
+    origin: ['http://localhost:3001', 'http://localhost:3000'],
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    credentials: true,
+  });
+  // Example middleware boilerplate
   // await app.startAllMicroservices();
   await app.listen(process.env.PORT ?? 3000);
 }
