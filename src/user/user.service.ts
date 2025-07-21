@@ -1,10 +1,25 @@
 import { Injectable } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
+import { PrismaService } from 'services/prisma.service';
+import { JwtService } from '@nestjs/jwt';
 
 @Injectable()
 export class UserService {
-  async create(createUserDto: CreateUserDto) {}
+  constructor(
+    private prismaservice: PrismaService,
+    private jwts: JwtService
+  ){}
+  async create(createUserDto: CreateUserDto, cookie: string): Promise<string | undefined> {
+    console.log(cookie);
+    const decrypted  = this.jwts.decode(cookie);
+    console.log(decrypted.payload);
+    const user = await this.prismaservice.user.findMany({where: {email: decrypted.payload}});
+    if(user.length === 0){
+      return undefined;
+    }
+    return user[0].identifier;
+  }
 
   findAll() {
     return `This action returns all user`;

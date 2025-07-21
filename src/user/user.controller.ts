@@ -6,18 +6,31 @@ import {
   Patch,
   Param,
   Delete,
+  Res,
+  Req,
+  HttpStatus
 } from '@nestjs/common';
 import { UserService } from './user.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
+import { Request, Response } from 'express';
 
 @Controller('user')
 export class UserController {
   constructor(private readonly userService: UserService) {}
 
   @Post()
-  create(@Body() createUserDto: CreateUserDto) {
-    return this.userService.create(createUserDto);
+  async create(@Body() createUserDto: CreateUserDto, @Req() request: Request, @Res() response: Response) {
+    const header: string | string[] | undefined = request.headers["access-token"];
+    if(header === undefined){
+      return response.status(HttpStatus.BAD_REQUEST).json({});
+    }
+    const res0: string | undefined = await this.userService.create(createUserDto, header as string);
+    if(res0 === undefined){
+      return response.status(HttpStatus.BAD_REQUEST).json({messgae: "error"});
+    }
+    return response.status(HttpStatus.OK).json({identifier: res0});
+
   }
 
   @Get()

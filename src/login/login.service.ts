@@ -85,7 +85,7 @@ export class LoginService {
         };
       }
       const res1 = this.jwts.sign(
-        { payload: data0 },
+        { payload: createLoginDto.email },
         {
           privateKey: fs.readFileSync(
             '/Users/giorgi/Developer/quick-cash-3/back0/private.pem',
