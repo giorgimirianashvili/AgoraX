@@ -11,17 +11,17 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 
 @Module({
   imports: [
-    PassportModule.register({defaultStrategy: "jwt"}),
-    JwtModule.register({signOptions: {algorithm: "RS256"}}),
+    PassportModule.register({ defaultStrategy: 'jwt' }),
+    JwtModule.register({ signOptions: { algorithm: 'RS256' } }),
     ClientsModule.register([
       {
         transport: Transport.REDIS,
-        name: "KEY_REG",
+        name: 'KEY_REG',
         options: {
-          host: "192.168.0.106",
-          port: 6378
-        }
-      }
+          host: 'localhost',
+          port: 6378,
+        },
+      },
     ]),
   ],
   controllers: [LoginController],

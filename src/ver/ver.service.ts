@@ -6,9 +6,9 @@ import { UpdateVerDto } from './dto/update-ver.dto';
 export class VerService {
   create(createVerDto: CreateVerDto, cookie: string) {
     if (!cookie) {
-      return 'no cookies';
+      return { success: false };
     }
-    return cookie;
+    return { success: true };
   }
 
   findAll() {

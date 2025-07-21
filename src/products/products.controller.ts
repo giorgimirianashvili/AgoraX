@@ -59,13 +59,10 @@ export class ProductsController {
   //     return res.status(500).json({});
   //   }
   // }
-
-    findAll() {
+  findAll() {
     // return
     return this.productsService.findAll();
   }
-
-
 
   @Get(':id')
   findOne(@Param('id') id: string) {

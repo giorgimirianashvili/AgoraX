@@ -31,16 +31,16 @@ export class AuthController {
   ) {}
 
   @Post()
-
+  // @UseInterceptors(AuthInterceptor)
   // Here I needed to set headers manually
   async create(@Body() createAuthDto: CreateAuthDto, @Res() res: Response) {
     const res0: string | any | undefined =
       await this.authService.create(createAuthDto);
-    if (res0 === undefined){
+    if (res0 === undefined) {
       return { success: false };
     }
-    if(res0 === "User already exists!"){
-      res.json({success: false, message: "User already exists"});
+    if (res0 === 'User already exists!') {
+      res.json({ success: false, message: 'User already exists' });
     }
     // const headers = new Headers({ 'CSRF-TOKEN': res0.forHeaders.csrf });
     return res
@@ -48,6 +48,7 @@ export class AuthController {
       .setHeader('CSRF-TOKEN', res0.forHeaders.csrf)
       .setHeader('ACCESS-TOKEN', res0.forHeaders.accesstoken)
       .setHeader('REFRESH-TOKEN', res0.forHeaders.auth_token)
+      .setHeader('Access-Control-Expose-Headers', 'ACCESS-TOKEN')
       .json({ success: res0.forBody.success, owner: res0.forBody.owner });
   }
 
@@ -76,7 +77,6 @@ export class AuthController {
     const res0 = this.authService.saveimg(file, body);
     return { success: true, status: 'ok' };
   }
-
 
   @Get(':id')
   findOne(@Param('id') id: string) {

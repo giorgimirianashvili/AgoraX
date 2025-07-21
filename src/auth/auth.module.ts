@@ -15,7 +15,7 @@ import { ConfigService } from '@nestjs/config';
       {
         transport: Transport.REDIS,
         name: 'KEY_REG',
-        options: { host: '192.168.0.106', port: 6378 },
+        options: { host: 'localhost', port: 6378 },
       },
     ]),
     PassportModule.register({ defaultStrategy: 'jwt' }),

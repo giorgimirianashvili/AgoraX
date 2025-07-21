@@ -1,4 +1,16 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, Res, HttpCode, HttpStatus, Req } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  Res,
+  HttpCode,
+  HttpStatus,
+  Req,
+} from '@nestjs/common';
 import { LoginService } from './login.service';
 import { CreateLoginDto } from './dto/create-login.dto';
 import { UpdateLoginDto } from './dto/update-login.dto';
@@ -10,14 +22,32 @@ export class LoginController {
 
   @Post()
   async create(@Body() createLoginDto: CreateLoginDto, @Res() res: Response) {
-    let rememberme: boolean = false;
-    const res0: {success: boolean, message: string} | undefined = await this.loginService.create(createLoginDto);
-    if(res0 === undefined || res0.success === false){
-      if(res0?.message === "User not found!"){
-        return res.status(HttpStatus.BAD_REQUEST).json({status: "not ok", message: "User not found!"})
+    console.log(createLoginDto);
+    const res0:
+      | {
+          success: boolean;
+          message: string;
+          accesstoken: string;
+          auth_token: string;
+          csrf: string;
+        }
+      | undefined = await this.loginService.create(createLoginDto);
+    console.log(res0);
+    if (res0 === undefined || res0.success === false) {
+      if (res0?.message === 'User not found!') {
+        return res
+          .status(HttpStatus.BAD_REQUEST)
+          .json({ status: 'not ok', message: 'User not found!' });
       }
     }
-    return res.status(HttpStatus.OK).json({res0});
+    if (res0?.accesstoken === undefined) {
+      return res.status(HttpStatus.BAD_REQUEST).json({});
+    }
+    return res
+      .status(HttpStatus.OK)
+      .setHeader('access-token', res0.accesstoken)
+      .setHeader('access-control-expose-headers', 'access-token')
+      .json({ success: res0.success });
   }
 
   @Get()

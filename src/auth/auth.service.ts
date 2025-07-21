@@ -61,6 +61,13 @@ export class AuthService {
     //   return 'User already exists'; // Refractor for good DX
     // }
 
+    const email_res = await this.ps.user.findMany({
+      where: { email: createAuthDto.email },
+    });
+    if (email_res.length > 0) {
+      return 'User already exists!';
+    }
+
     // User creation
     const res1 = await this.ps.user.create({
       data: {
@@ -137,6 +144,8 @@ export class AuthService {
       'hex',
     );
 
+    console.log('token', res5);
+
     const res4: { res: string; token: string } = await firstValueFrom(res3);
     return {
       forBody: {
@@ -159,7 +168,6 @@ export class AuthService {
       },
     };
 
-    
     // return `User ${res2.name, res2.surname} was successfully created now verify the `; // Refractor for good DX
   }
 
@@ -175,7 +183,7 @@ export class AuthService {
     }
     const name1: string = body.owner + extension;
     console.log(body.owner);
-    await this.ps.user.update({
+    await this.ps.user.updateMany({
       where: { identifier: body.owner },
       data: {
         profile_pic: name1,
@@ -190,38 +198,37 @@ export class AuthService {
     );
     return { status: 'ok' };
   }
-//     interface Seller {
-//   id: string;
-//   name: {
-//     name: string;
-//     surname: string;
-//   };
-//   profilepic: string;
-//   phone: string;
-//   totalSells: number;
-//   totalUploads: number;
-//   totalLikes: number;
-//   totalDislikes: number;
-//   totalProducts: number;
-// }
+  //     interface Seller {
+  //   id: string;
+  //   name: {
+  //     name: string;
+  //     surname: string;
+  //   };
+  //   profilepic: string;
+  //   phone: string;
+  //   totalSells: number;
+  //   totalUploads: number;
+  //   totalLikes: number;
+  //   totalDislikes: number;
+  //   totalProducts: number;
+  // }
   async findOne(id: string) {
-    const res0 = await this.ps.user.findMany({where: {identifier: id}});
-    if(res0.length === 0){
-      return {status: "not ok"};
-
+    const res0 = await this.ps.user.findMany({ where: { identifier: id } });
+    if (res0.length === 0) {
+      return { status: 'not ok' };
     }
     const res1 = res0[0];
     return {
       id: res1.id,
-      name: {name: res1.name, surname: res1.surname},
+      name: { name: res1.name, surname: res1.surname },
       profilepic: res1.profile_pic,
       phone: res1.phone,
       totalSells: res1.total_sells,
       totalUploads: res1.total_prods_uploaded,
       totalLikes: res1.total_likes,
       totalDislikes: res1.total_dislikes,
-      totalProducts: res1.total_prods_uploaded
-    }
+      totalProducts: res1.total_prods_uploaded,
+    };
   }
 
   update(id: number, updateAuthDto: UpdateAuthDto) {
