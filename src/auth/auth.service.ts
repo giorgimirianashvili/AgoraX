@@ -175,6 +175,7 @@ export class AuthService {
     return await this.ps.user.findMany();
   }
 
+
   async saveimg(file: Express.Multer.File, body: { owner: string }) {
     const extension: string = path.extname(file.originalname);
     const name0 = await this.enc.createSha256(file.originalname);
@@ -217,18 +218,37 @@ export class AuthService {
     if (res0.length === 0) {
       return { status: 'not ok' };
     }
+
+    let string = "hi";
     const res1 = res0[0];
     return {
       id: res1.id,
       name: { name: res1.name, surname: res1.surname },
       profilepic: res1.profile_pic,
       phone: res1.phone,
+      description: res1.description,
       totalSells: res1.total_sells,
       totalUploads: res1.total_prods_uploaded,
       totalLikes: res1.total_likes,
       totalDislikes: res1.total_dislikes,
       totalProducts: res1.total_prods_uploaded,
     };
+  }
+
+  async returnImage(id: string){
+    const data0 = fs.readdirSync('images');
+    const extensionless: string[] = [];
+    for(let i=0; i<data0.length; i++){
+      // const extension = path.extname(data0[i]);
+      let extensionless0: string[] = data0[i].split('.');
+      // for(let i=0; i<extensionless0.length; i++){
+      //   const filtered0 = extensionless0.split('.');
+      //   console.log(filtered0);
+      // }
+      extensionless.push(extensionless0[0]);
+    }
+    const realimage: number = extensionless.indexOf(id);
+    return {imagedata: fs.readFileSync(path.join('images', data0[realimage])), extension: path.extname(data0[realimage])};
   }
 
   update(id: number, updateAuthDto: UpdateAuthDto) {

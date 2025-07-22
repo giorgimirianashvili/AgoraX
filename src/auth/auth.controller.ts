@@ -83,6 +83,14 @@ export class AuthController {
     return this.authService.findOne(id);
   }
 
+  @Get('image/:id')
+  async fetchImage(@Param('id') id: string, @Res() response: Response){
+    const res0: {imagedata: Buffer, extension: string} | undefined = await this.authService.returnImage(id);
+    console.log(res0)
+
+    return response.status(HttpStatus.OK).setHeader("Content-Type", `image/png`).send(res0.imagedata);
+  }
+
   @Patch(':id')
   update(@Param('id') id: string, @Body() updateAuthDto: UpdateAuthDto) {
     return this.authService.update(+id, updateAuthDto);
