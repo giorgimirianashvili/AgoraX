@@ -19,18 +19,6 @@ export class CreateProductDto {
   quantity: number;
   @IsNotEmpty()
   @IsNumber()
-  dimensiton_x: number;
-  @IsNotEmpty()
-  @IsNumber()
-  dimensiton_y: number;
-  @IsNotEmpty()
-  @IsNumber()
-  dimensiton_z: number;
-  @IsNotEmpty()
-  // @IsEnum()
-  category: string;
-  @IsNotEmpty()
-  @IsNumber()
   weight: number;
   @IsNotEmpty()
   @IsString()
@@ -38,4 +26,8 @@ export class CreateProductDto {
   @IsNotEmpty()
   @IsString()
   color: string;
+  @IsNotEmpty()
+  @IsString()
+  dimensions: string;
+
 }

@@ -14,9 +14,6 @@ export class TPDTO {
   stars: number;
   createdAt: Date;
   color: string;
-  dimensions_x: number;
-  dimensions_y: number;
-  dimensions_z: number;
+  dimensions: string;
   brand: string;
-  category: string;
 }

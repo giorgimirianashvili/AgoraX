@@ -45,12 +45,9 @@ model product {
   stars Float
   createdAt DateTime
   quantity Int
-  dimension_x Float
-  dimension_y Float
-  dimension_z Float
+  dimensions String
   weight Float
   color String
   brand String
-  category String
   
 }
