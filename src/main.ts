@@ -8,10 +8,12 @@ import { ValidationPipe } from '@nestjs/common';
 //   NestFastifyApplication,
 // } from '@nestjs/platform-fastify';
 import * as cookieParser from 'cookie-parser';
+import { NestExpressApplication } from '@nestjs/platform-express';
+import * as path from 'path';
 // const cookie = require('@fastify/cookie');
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
   // app.connectMicroservice<MicroserviceOptions>({
   //   transport: Transport.REDIS,
   //   options: {
@@ -21,7 +23,10 @@ async function bootstrap() {
   // });
   // await app.register(require('@fastify/cookie'))
   // await app.register(cookie)
-  app.useGlobalPipes(new ValidationPipe());
+
+  app.useGlobalPipes(new ValidationPipe({transform: true}));
+  console.log(path.join(__dirname, '../..', 'images'));
+  app.useStaticAssets(path.join(__dirname, '../..', 'images'), {prefix: '/img/'})
   app.use(cookieParser());
   app.enableCors({
     origin: ['http://localhost:3001', 'http://localhost:3000'],

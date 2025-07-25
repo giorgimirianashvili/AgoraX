@@ -123,6 +123,10 @@ export class LoginService {
           catchError(() => of(undefined)),
         ),
       );
+
+      if(!res7){
+        return {success: false, message: "", accesstoken: "", auth_token: "", csrf: ""};
+      }
       return {
         success: true,
         message: 'User logged in!',

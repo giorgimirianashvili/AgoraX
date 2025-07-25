@@ -248,7 +248,7 @@ export class AuthService {
       extensionless.push(extensionless0[0]);
     }
     const realimage: number = extensionless.indexOf(id);
-    return {imagedata: fs.readFileSync(path.join('images', data0[realimage])), extension: path.extname(data0[realimage])};
+    return {imagedata: fs.readFileSync(path.join('images', data0[realimage])), extension: path.extname(data0[realimage]).split('.')[1]};
   }
 
   update(id: number, updateAuthDto: UpdateAuthDto) {

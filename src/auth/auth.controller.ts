@@ -57,39 +57,39 @@ export class AuthController {
     return this.authService.findAll();
   }
 
-  @Post('img')
-  @UseInterceptors(
-    FileInterceptor('file', {
-      storage: diskStorage({
-        destination: './images',
-        filename: (req, file, cb) => {
-          file.originalname, cb(null, file.originalname);
-        },
-      }),
-    }),
-  )
-  saveImg(
-    @UploadedFile() file: Express.Multer.File,
-    @Body() body: { owner: string },
-  ) {
-    // The file's name get's it's value from the callback from  line 42
-    // console.log("body", body.owner);
-    const res0 = this.authService.saveimg(file, body);
-    return { success: true, status: 'ok' };
-  }
+  // @Post('img')
+  // @UseInterceptors(
+  //   FileInterceptor('file', {
+  //     storage: diskStorage({
+  //       destination: './images',
+  //       filename: (req, file, cb) => {
+  //         file.originalname, cb(null, file.originalname);
+  //       },
+  //     }),
+  //   }),
+  // )
+  // saveImg(
+  //   @UploadedFile() file: Express.Multer.File,
+  //   @Body() body: { owner: string },
+  // ) {
+  //   // The file's name get's it's value from the callback from  line 42
+  //   // console.log("body", body.owner);
+  //   const res0 = this.authService.saveimg(file, body);
+  //   return { success: true, status: 'ok' };
+  // }
 
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.authService.findOne(id);
   }
 
-  @Get('image/:id')
-  async fetchImage(@Param('id') id: string, @Res() response: Response){
-    const res0: {imagedata: Buffer, extension: string} | undefined = await this.authService.returnImage(id);
-    console.log(res0)
+  // @Get('image/:id')
+  // async fetchImage(@Param('id') id: string, @Res() response: Response){
+  //   const res0: {imagedata: Buffer, extension: string} | undefined = await this.authService.returnImage(id);
+  //   console.log(res0);
 
-    return response.status(HttpStatus.OK).setHeader("Content-Type", `image/png`).send(res0.imagedata);
-  }
+  //   return response.status(HttpStatus.OK).setHeader("Content-Type", `image/${res0.extension}`).send(res0.imagedata);
+  // }
 
   @Patch(':id')
   update(@Param('id') id: string, @Body() updateAuthDto: UpdateAuthDto) {

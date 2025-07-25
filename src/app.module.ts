@@ -17,6 +17,7 @@ import { UserModule } from './user/user.module';
 import { LoginModule } from './login/login.module';
 import { LoginMiddleware } from './login/login.middleware';
 import { LoginController } from './login/login.controller';
+import { ImageModule } from './image/image.module';
 
 @Module({
   imports: [
@@ -29,6 +30,7 @@ import { LoginController } from './login/login.controller';
     ProductsModule,
     UserModule,
     LoginModule,
+    ImageModule,
   ],
   controllers: [AppController],
   providers: [AppService],

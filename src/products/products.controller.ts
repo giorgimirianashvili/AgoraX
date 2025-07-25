@@ -28,10 +28,11 @@ import * as fs from 'fs';
 import { Response } from 'express';
 import { TPDTO } from './dto/transform-product.dto';
 import { ProductsGuard } from './products.guard';
+import { Encrypt0r } from 'services/universalEncryptor/universalEncryptor.service';
 
 @Controller('products')
 export class ProductsController {
-  constructor(private readonly productsService: ProductsService) {}
+  constructor(private readonly productsService: ProductsService, enc: Encrypt0r) {}
 
   @Post()
   // @UseGuards(ProductsGuard)
@@ -99,18 +100,18 @@ export class ProductsController {
   }
 
   @Post('/imgs')
-  @UseGuards(ProductsGuard)
-  readFile() {
+  readFile( @Res() res: Response) {
     const files0: string[] = fs.readdirSync('./images');
     // console.log(files0);
-    const fileDatas: Record<string, any>[] = [];
+    const fileDatas: string[] = [];
     console.log(files0.length);
     for (let i = 0; i < files0.length; i++) {
       const path = './images/' + files0[i];
       const file0 = fs.readFileSync(path, 'utf-8');
-      fileDatas.push({ filename: files0[i], data: file0 });
+      fileDatas.push(file0);
     }
-    return fileDatas;
+    return res.status(HttpStatus.OK).setHeader('Content-Type', 'image/jpg').send(fileDatas);
+
   }
 
   @Patch(':id')
