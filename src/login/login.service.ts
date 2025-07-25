@@ -70,7 +70,7 @@ export class LoginService {
       const res2 = this.enc.signWithPrivate(
         res0[0].id,
         fs.readFileSync(
-          '/Users/giorgi/Developer/quick-cash-3/back0/private.pem',
+          process.env.privpath ?? '',
           'utf-8',
         ),
         'hex',
@@ -88,7 +88,7 @@ export class LoginService {
         { payload: createLoginDto.email },
         {
           privateKey: fs.readFileSync(
-            '/Users/giorgi/Developer/quick-cash-3/back0/private.pem',
+            process.env.privpath ?? '',
             'utf-8',
           ),
         },
@@ -106,7 +106,7 @@ export class LoginService {
       const res4 = this.enc.signWithPrivate(
         res5,
         fs.readFileSync(
-          '/Users/giorgi/Developer/quick-cash-3/back0/private.pem',
+          process.env.privpath ?? '',
           'utf-8',
         ),
         'hex',

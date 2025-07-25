@@ -21,6 +21,7 @@ import * as fs from 'fs';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import * as path from 'path';
+import * as dotenv from 'dotenv';
 
 @Injectable()
 export class AuthService {
@@ -111,7 +112,7 @@ export class AuthService {
     const token0 = this.enc.signWithPrivate(
       token1,
       fs.readFileSync(
-        '/Users/giorgi/Developer/quick-cash-3/back0/private.pem',
+        process.env.privpath ?? '',
         'utf-8',
       ),
       'base64',
@@ -138,7 +139,7 @@ export class AuthService {
     const res5 = this.enc.signWithPrivate(
       res1.id,
       fs.readFileSync(
-        '/Users/giorgi/Developer/quick-cash-3/back0/private.pem',
+        process.env.privpath ?? '',
         'utf-8',
       ),
       'hex',
@@ -160,7 +161,8 @@ export class AuthService {
           { payload: createAuthDto.email },
           {
             privateKey: fs.readFileSync(
-              '/Users/giorgi/Developer/quick-cash-3/back0/private.pem',
+              // '/Users/giorgi/Developer/quick-cash-3/back0/private.pem',
+              process.env.privpath ?? '',
               'utf-8',
             ),
           },

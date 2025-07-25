@@ -153,7 +153,7 @@ export class ProductsService {
         token: this.enc.signWithPrivate(
           comb0,
           fs.readFileSync(
-            '/Users/giorgi/Developer/quick-cash-3/back0/private.pem',
+            process.env.privpath ?? '',
             'utf-8',
           ),
           'base64',

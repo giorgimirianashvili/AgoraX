@@ -17,7 +17,7 @@ export class ProductsGuard implements CanActivate {
     try {
       this.jwts.verify(cookies, {
         publicKey: fs.readFileSync(
-          '/Users/giorgi/Developer/quick-cash-3/back0/public.pem',
+          process.env.pubpath ?? '',
           'utf-8',
         ),
       });
