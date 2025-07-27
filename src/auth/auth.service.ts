@@ -112,7 +112,7 @@ export class AuthService {
     const token0 = this.enc.signWithPrivate(
       token1,
       fs.readFileSync(
-        process.env.privpath ?? '',
+        '/Users/giorgi/Developer/quick-cash-3/back0/private.pem',
         'utf-8',
       ),
       'base64',
@@ -139,7 +139,7 @@ export class AuthService {
     const res5 = this.enc.signWithPrivate(
       res1.id,
       fs.readFileSync(
-        process.env.privpath ?? '',
+        '/Users/giorgi/Developer/quick-cash-3/back0/private.pem',
         'utf-8',
       ),
       'hex',

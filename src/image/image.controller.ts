@@ -15,6 +15,12 @@ export class ImageController {
     return response.status(HttpStatus.OK).setHeader("Content-Type", `image/${res0.extension}`).send(res0.imagedata);
   }
 
+  @Get()
+  async fetchImages(@Body() body: {images: string[]}, @Res() response: Response){
+    const res0 = await this.imageService.returnImages(body.images);
+    return response.status(HttpStatus.OK).send(res0);
+  }
+
   @Post()
   @UseInterceptors(
     FileInterceptor('file', {

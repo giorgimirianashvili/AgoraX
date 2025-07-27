@@ -30,28 +30,39 @@ export class ImageService {
     return {imagedata: fs.readFileSync(path.join('images', data0[realimage])), extension: path.extname(data0[realimage]).split('.')[1]};
   }
 
-    async saveimg(file: Express.Multer.File, body: { owner: string }) {
-      const extension: string = path.extname(file.originalname);
-      const name0 = await this.enc.createSha256(file.originalname);
-      if (name0 instanceof InternalServerErrorException) {
-        return name0;
-      }
-      const name1: string = body.owner + extension;
-      console.log(body.owner);
-      await this.prismaservice.user.updateMany({
-        where: { identifier: body.owner },
-        data: {
-          profile_pic: name1,
-        },
-      });
-      console.log(name1);
-      console.log(path.join('./images', file.originalname));
-      console.log(path.join('./images', name1));
-      fs.renameSync(
-        path.join('./images', file.originalname),
-        path.join('./images', name1),
-      );
-      this.file0.converToJPG(path.join('./images', name1));
-      return { status: 'ok' };
+
+  async returnImages(images0: string[]){
+    const images: NonSharedBuffer[] = [];
+    for(let i=0; i<images0.length; i++){
+      const image = fs.readFileSync(path.join(__dirname, '../../../images', images0[i]));
+      images.push(image);
     }
+    return images;
+  }
+
+  
+  async saveimg(file: Express.Multer.File, body: { owner: string }) {
+    const extension: string = path.extname(file.originalname);
+    const name0 = await this.enc.createSha256(file.originalname);
+    if (name0 instanceof InternalServerErrorException) {
+      return name0;
+    }
+    const name1: string = body.owner + extension;
+    console.log(body.owner);
+    await this.prismaservice.user.updateMany({
+      where: { identifier: body.owner },
+      data: {
+        profile_pic: name1,
+      },
+    });
+    console.log(name1);
+    console.log(path.join('./images', file.originalname));
+    console.log(path.join('./images', name1));
+    fs.renameSync(
+      path.join('./images', file.originalname),
+      path.join('./images', name1),
+    );
+    this.file0.converToJPG(path.join('./images', name1));
+    return { status: 'ok' };
+  }
 }

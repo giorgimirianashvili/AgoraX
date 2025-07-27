@@ -20,7 +20,7 @@ async function bootstrap() {
   //     host: '192.168.0.100',
   //     port: 6378
   //   }
-  // });
+  // });]
   // await app.register(require('@fastify/cookie'))
   // await app.register(cookie)
 
@@ -32,6 +32,7 @@ async function bootstrap() {
     origin: ['http://localhost:3001', 'http://localhost:3000'],
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     credentials: true,
+    
   });
   // Example middleware boilerplate
   // await app.startAllMicroservices();
