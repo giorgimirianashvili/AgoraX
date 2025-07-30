@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import { Resend } from 'resend';
+import { PrismaService } from 'services/prisma.service';
 import { Encrypt0r } from 'services/universalEncryptor/universalEncryptor.service';
 
 @Injectable()
@@ -11,6 +12,7 @@ export class EmailVerService {
     private cs: ConfigService,
     private jwts: JwtService,
     private enc: Encrypt0r,
+    private ps: PrismaService
   ) {
     this.resendapi = new Resend(this.cs.get<string>('RESENDAPIKEY'));
   }
@@ -31,5 +33,9 @@ export class EmailVerService {
     } catch (error) {
       return error.message;
     }
+  }
+
+
+  async appendRetries(data: string){
   }
 }

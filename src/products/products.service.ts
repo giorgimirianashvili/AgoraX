@@ -123,13 +123,14 @@ export class ProductsService {
     let comb0: string = '';
 
     for (let i = 0; i < producs.length; i++) {
-      console.log(producs[i].images.length);
+      // console.log(producs[i].images.length);
+
       let images: string = '';
 
       if (Array.isArray(producs[i].images)) {
         for (let j = 0; j < producs[i].images.length; j++) {
           images += producs[i].images[j];
-          console.log(images);
+          // console.log(images);
         }
         const component = this.bm.NormalCombination(
           producs[i].createdAt.toISOString(),
@@ -186,11 +187,15 @@ export class ProductsService {
       owner: {
         name: { name: res1.name, surname: res1.surname },
         profilepic: res1.profile_pic,
+        identifier: res0.owner
       },
       stars: res0.stars,
       price: res0.price,
       createdAt: res0.createdAt,
       quanityt: res0.quantity,
+      dimensions: res0.dimensions,
+      color: res0.color,
+      brand: res0.brand,
       images: res0.images,
       id: res0.id,
       hash: res0.identifier,

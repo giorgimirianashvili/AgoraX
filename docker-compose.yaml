@@ -16,3 +16,13 @@ services:
     restart: always
     ports:
       - '6378:6379'
+
+  # jwt-gen-v1-beta:
+  #   image: jwt-gen-v1-beta
+  #   depends_on:
+  #     - redis
+  #   restart: always
+  #   ports:
+  #     - '6379:6378'
+
+  

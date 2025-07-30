@@ -44,7 +44,7 @@ export class AuthController {
     }
     // const headers = new Headers({ 'CSRF-TOKEN': res0.forHeaders.csrf });
     return res
-      .status(HttpStatus.OK)
+      .status(201)
       .setHeader('CSRF-TOKEN', res0.forHeaders.csrf)
       .setHeader('ACCESS-TOKEN', res0.forHeaders.accesstoken)
       .setHeader('REFRESH-TOKEN', res0.forHeaders.auth_token)

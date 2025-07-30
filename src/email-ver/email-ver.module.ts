@@ -5,6 +5,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { PassportModule } from '@nestjs/passport';
 import { JwtModule } from '@nestjs/jwt';
 import { Encrypt0r } from 'services/universalEncryptor/universalEncryptor.service';
+import { PrismaService } from 'services/prisma.service';
 
 @Module({
   imports: [
@@ -15,6 +16,6 @@ import { Encrypt0r } from 'services/universalEncryptor/universalEncryptor.servic
     JwtModule.register({}),
   ],
   controllers: [EmailVerController],
-  providers: [EmailVerService, Encrypt0r],
+  providers: [EmailVerService, Encrypt0r, PrismaService],
 })
 export class EmailVerModule {}

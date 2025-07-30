@@ -16,6 +16,7 @@ export class ImageService {
     ){}
   async returnImage(id: string){
     const data0 = fs.readdirSync('images');
+    console.log(data0);
     const extensionless: string[] = [];
     for(let i=0; i<data0.length; i++){
       // const extension = path.extname(data0[i]);
@@ -27,20 +28,22 @@ export class ImageService {
       extensionless.push(extensionless0[0]);
     }
     const realimage: number = extensionless.indexOf(id);
-    return {imagedata: fs.readFileSync(path.join('images', data0[realimage])), extension: path.extname(data0[realimage]).split('.')[1]};
+    const path0: string = data0[realimage];
+    return {imagedata: fs.readFileSync(path.join('images', path0)), extension: path.extname(data0[realimage]).split('.')[1]};
   }
 
 
-  async returnImages(images0: string[]){
-    const images: NonSharedBuffer[] = [];
-    for(let i=0; i<images0.length; i++){
-      const image = fs.readFileSync(path.join(__dirname, '../../../images', images0[i]));
-      images.push(image);
-    }
-    return images;
-  }
+  // async returnImages(images0: string[]){
+  //   const images: string[] = [];
+  //   for(let i=0; i<images0.length; i++){
+  //     const image = fs.readFileSync(path.join(__dirname, '../../..', images0[i]));
+  //     images.push(image.toString('base64'));
+  //   }
+  //   console.log(images);
+  //   return images;
+  // }
 
-  
+
   async saveimg(file: Express.Multer.File, body: { owner: string }) {
     const extension: string = path.extname(file.originalname);
     const name0 = await this.enc.createSha256(file.originalname);

@@ -25,6 +25,7 @@ model user {
   profile_pic String
   phone String
   recent_activities String[]
+  forbidVerification Boolean
   total_sells Int
   total_likes Int
   total_prods_uploaded Int

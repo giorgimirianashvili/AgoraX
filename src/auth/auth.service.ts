@@ -81,6 +81,7 @@ export class AuthService {
         total_likes: 0,
         total_dislikes: 0,
         total_prods_uploaded: 0,
+        forbidVerification: false,
         total_sells: 0,
         status: 'Inactive',
         rating: 0,
@@ -161,8 +162,8 @@ export class AuthService {
           { payload: createAuthDto.email },
           {
             privateKey: fs.readFileSync(
-              // '/Users/giorgi/Developer/quick-cash-3/back0/private.pem',
-              process.env.privpath ?? '',
+              '/Users/giorgi/Developer/quick-cash-3/back0/private.pem',
+              // process.env.privpath ?? '',
               'utf-8',
             ),
           },

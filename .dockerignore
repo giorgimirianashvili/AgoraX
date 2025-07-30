@@ -1,0 +1,11 @@
+burhan123.png.enc
+georgian.jpeg
+private.pem
+public.pem
+todo.md
+.prettierrc
+.gitignore
+/images
+/package
+docker-compose.yaml
+.env
