@@ -20,35 +20,23 @@ model user {
   name String
   surname String
   email String @unique
+  bio String
   password String
-  product_ids String[]
-  profile_pic String
-  phone String
-  recent_activities String[]
-  forbidVerification Boolean
-  total_sells Int
-  total_likes Int
-  total_prods_uploaded Int
-  total_dislikes Int
-  rating Int
-  description String
-  status String
+  posts_id String[]
+  political_party String[]
+  groups String[]
+  ideology String[]
+
 }
 
-model product {
+model post {
   id    String    @id @default(uuid()) @db.Uuid() // For UUID
   identifier String @unique
-  name String
+  title String
+  text String
   owner String
-  images String[]
-  price Float
-  description String
-  stars Float
-  createdAt DateTime
-  quantity Int
-  dimensions String
-  weight Float
-  color String
-  brand String
-  
+  ideology String
+  tags String[]
+  isAnonymous Boolean
+  sources String[]
 }

@@ -6,6 +6,8 @@ import { PassportModule } from '@nestjs/passport';
 import { JwtModule } from '@nestjs/jwt';
 import { Encrypt0r } from 'services/universalEncryptor/universalEncryptor.service';
 import { PrismaService } from 'services/prisma.service';
+// import {CacheModule} from '@nestjs/cache-manager';
+// import {redisStore} from 'cache-manager-ioredis'
 
 @Module({
   imports: [
@@ -14,6 +16,15 @@ import { PrismaService } from 'services/prisma.service';
     }),
     PassportModule.register({ defaultStrategy: 'jwt' }),
     JwtModule.register({}),
+    // CacheModule.registerAsync({
+    //   useFactory: async ()=>{
+    //     store: await redisStore({
+    //       host: 'localhost',
+    //       port: 6377,
+    //       ttl: 60
+    //     })
+    //   }
+    // })
   ],
   controllers: [EmailVerController],
   providers: [EmailVerService, Encrypt0r, PrismaService],
