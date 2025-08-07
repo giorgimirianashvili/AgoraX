@@ -1,5 +1,5 @@
-import { IsString, IsNotEmpty, IsNumber} from 'class-validator';
-import {Type} from 'class-transformer';
+import { IsString, IsNotEmpty, IsNumber } from 'class-validator';
+import { Type } from 'class-transformer';
 export class CreateProductDto {
   @IsNotEmpty()
   @IsString()
@@ -7,7 +7,7 @@ export class CreateProductDto {
   @IsNotEmpty()
   @IsString()
   owner: string;
-  @Type(()=> Number)
+  @Type(() => Number)
   @IsNotEmpty()
   @IsNumber()
   price: number;
@@ -19,7 +19,7 @@ export class CreateProductDto {
   @IsNotEmpty()
   @IsNumber()
   quantity: number;
-  @Type(()=> Number)
+  @Type(() => Number)
   @IsNotEmpty()
   @IsNumber()
   weight: number;
@@ -32,5 +32,4 @@ export class CreateProductDto {
   @IsNotEmpty()
   @IsString()
   dimensions: string;
-
 }

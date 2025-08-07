@@ -32,7 +32,10 @@ import { Encrypt0r } from 'services/universalEncryptor/universalEncryptor.servic
 
 @Controller('products')
 export class ProductsController {
-  constructor(private readonly productsService: ProductsService, enc: Encrypt0r) {}
+  constructor(
+    private readonly productsService: ProductsService,
+    enc: Encrypt0r,
+  ) {}
 
   @Post()
   // @UseGuards(ProductsGuard)
@@ -86,9 +89,9 @@ export class ProductsController {
   )
   savefile(
     @UploadedFiles(
-      new ParseFilePipe({
-        validators: [new MaxFileSizeValidator({ maxSize: 1000000000000 })],
-      }),
+      // new ParseFilePipe({
+        // validators: [new MaxFileSizeValidator({ maxSize: Infinity })],
+      // }),
     )
     files: Express.Multer.File[],
   ) {
@@ -100,7 +103,7 @@ export class ProductsController {
   }
 
   @Post('/imgs')
-  readFile( @Res() res: Response) {
+  readFile(@Res() res: Response) {
     const files0: string[] = fs.readdirSync('./images');
     // console.log(files0);
     const fileDatas: string[] = [];
@@ -110,8 +113,10 @@ export class ProductsController {
       const file0 = fs.readFileSync(path, 'utf-8');
       fileDatas.push(file0);
     }
-    return res.status(HttpStatus.OK).setHeader('Content-Type', 'image/jpg').send(fileDatas);
-
+    return res
+      .status(HttpStatus.OK)
+      .setHeader('Content-Type', 'image/jpg')
+      .send(fileDatas);
   }
 
   @Patch(':id')

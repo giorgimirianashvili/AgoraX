@@ -8,6 +8,12 @@ import { ImageConvertionService } from 'services/imageconvert.service';
 
 @Module({
   controllers: [ImageController],
-  providers: [ImageService, PrismaService, BufferMod, Encrypt0r, ImageConvertionService],
+  providers: [
+    ImageService,
+    PrismaService,
+    BufferMod,
+    Encrypt0r,
+    ImageConvertionService,
+  ],
 })
 export class ImageModule {}

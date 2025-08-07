@@ -153,10 +153,7 @@ export class ProductsService {
         products: producs,
         token: this.enc.signWithPrivate(
           comb0,
-          fs.readFileSync(
-            process.env.privpath ?? '',
-            'utf-8',
-          ),
+          fs.readFileSync(process.env.privpath ?? '', 'utf-8'),
           'base64',
         ),
       };
@@ -187,7 +184,7 @@ export class ProductsService {
       owner: {
         name: { name: res1.name, surname: res1.surname },
         profilepic: res1.profile_pic,
-        identifier: res0.owner
+        identifier: res0.owner,
       },
       stars: res0.stars,
       price: res0.price,

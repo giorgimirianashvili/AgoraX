@@ -14,7 +14,7 @@ export class EmailVerController {
     return this.emailVerService.verifyEmail(reqbody['token0']);
   }
   @Post()
-  appendRetries(@Body() reqbody: Request){
+  appendRetries(@Body() reqbody: Request) {
     // this.emailVerService.
   }
 }

@@ -1,5 +1,9 @@
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
-import { Inject, Injectable, InternalServerErrorException } from '@nestjs/common';
+import {
+  Inject,
+  Injectable,
+  InternalServerErrorException,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import { Resend } from 'resend';
@@ -26,15 +30,18 @@ export class EmailVerService {
     console.log(email0);
     try {
       const random0: string = this.enc.randonStr(16);
-      const encrypted0 = await this.enc.encrypt(email0.payload, '/Users/giorgi/Developer/quick-cash-3/back0/public.pem');
-      if(encrypted0 instanceof InternalServerErrorException){
+      const encrypted0 = await this.enc.encrypt(
+        email0.payload,
+        '/Users/giorgi/Developer/quick-cash-3/back0/public.pem',
+      );
+      if (encrypted0 instanceof InternalServerErrorException) {
         return 'error';
       }
-      if(process.env.PUBPATH === undefined){
-        return "error";
+      if (process.env.PUBPATH === undefined) {
+        return 'error';
       }
       const encrypted1 = await this.enc.encrypt(random0, process.env.PUBPATH);
-      if(encrypted1 instanceof InternalServerErrorException){
+      if (encrypted1 instanceof InternalServerErrorException) {
         return 'error';
       }
       // this.cm.set(encrypted0, encrypted1);
@@ -50,8 +57,5 @@ export class EmailVerService {
     }
   }
 
-
-  async verifyEmail1(data: string){
-    
-  }
+  async verifyEmail1(data: string) {}
 }

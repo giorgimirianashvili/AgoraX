@@ -1,3 +1,3 @@
-export class appendRetriesDto{
-    identifier: string;
+export class appendRetriesDto {
+  identifier: string;
 }

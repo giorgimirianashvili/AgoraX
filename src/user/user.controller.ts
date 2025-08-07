@@ -8,7 +8,7 @@ import {
   Delete,
   Res,
   Req,
-  HttpStatus
+  HttpStatus,
 } from '@nestjs/common';
 import { UserService } from './user.service';
 import { CreateUserDto } from './dto/create-user.dto';
@@ -20,17 +20,24 @@ export class UserController {
   constructor(private readonly userService: UserService) {}
 
   @Post()
-  async create(@Body() createUserDto: CreateUserDto, @Req() request: Request, @Res() response: Response) {
-    const header: string | string[] | undefined = request.headers["access-token"];
-    if(header === undefined){
+  async create(
+    @Body() createUserDto: CreateUserDto,
+    @Req() request: Request,
+    @Res() response: Response,
+  ) {
+    const header: string | string[] | undefined =
+      request.headers['access-token'];
+    if (header === undefined) {
       return response.status(HttpStatus.BAD_REQUEST).json({});
     }
-    const res0: string | undefined = await this.userService.create(createUserDto, header as string);
-    if(res0 === undefined){
-      return response.status(HttpStatus.BAD_REQUEST).json({messgae: "error"});
+    const res0: string | undefined = await this.userService.create(
+      createUserDto,
+      header as string,
+    );
+    if (res0 === undefined) {
+      return response.status(HttpStatus.BAD_REQUEST).json({ messgae: 'error' });
     }
-    return response.status(HttpStatus.OK).json({identifier: res0});
-
+    return response.status(HttpStatus.OK).json({ identifier: res0 });
   }
 
   @Get()

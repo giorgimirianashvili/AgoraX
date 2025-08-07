@@ -75,16 +75,12 @@ export class AuthService {
         identifier: hash0,
         name: createAuthDto.name,
         surname: createAuthDto.surname,
+        posts_id: [],
+        political_party: [],
+        groups: [],
+        ideology: [],
         email: createAuthDto.email,
-        phone: createAuthDto.phone,
-        description: createAuthDto.description,
-        total_likes: 0,
-        total_dislikes: 0,
-        total_prods_uploaded: 0,
-        forbidVerification: false,
-        total_sells: 0,
-        status: 'Inactive',
-        rating: 0,
+        bio: createAuthDto.description,
         password: await this.enc.encryptWithsalt(createAuthDto.password, 10),
         profile_pic: createAuthDto.image,
       },
@@ -178,7 +174,6 @@ export class AuthService {
     return await this.ps.user.findMany();
   }
 
-
   async saveimg(file: Express.Multer.File, body: { owner: string }) {
     const extension: string = path.extname(file.originalname);
     const name0 = await this.enc.createSha256(file.originalname);
@@ -194,11 +189,11 @@ export class AuthService {
       },
     });
     console.log(name1);
-    console.log(path.join('./images', file.originalname));
-    console.log(path.join('./images', name1));
+    console.log(path.join('./images/profilepic', file.originalname));
+    console.log(path.join('./images/profilepic', name1));
     fs.renameSync(
-      path.join('./images', file.originalname),
-      path.join('./images', name1),
+      path.join('./images/profilepic', file.originalname),
+      path.join('./images/profilepic', name1),
     );
     return { status: 'ok' };
   }
@@ -222,26 +217,24 @@ export class AuthService {
       return { status: 'not ok' };
     }
 
-    let string = "hi";
+    let string = 'hi';
     const res1 = res0[0];
     return {
       id: res1.id,
       name: { name: res1.name, surname: res1.surname },
       profilepic: res1.profile_pic,
-      phone: res1.phone,
-      description: res1.description,
-      totalSells: res1.total_sells,
-      totalUploads: res1.total_prods_uploaded,
-      totalLikes: res1.total_likes,
-      totalDislikes: res1.total_dislikes,
-      totalProducts: res1.total_prods_uploaded,
+      bio: res1.bio,
+      posts: res1.posts_id,
+      groups: res1.groups,
+      ideology: res1.ideology,
+      political_pary: res1.political_party,
     };
   }
 
-  async returnImage(id: string){
+  async returnImage(id: string) {
     const data0 = fs.readdirSync('images');
     const extensionless: string[] = [];
-    for(let i=0; i<data0.length; i++){
+    for (let i = 0; i < data0.length; i++) {
       // const extension = path.extname(data0[i]);
       let extensionless0: string[] = data0[i].split('.');
       // for(let i=0; i<extensionless0.length; i++){
@@ -251,7 +244,10 @@ export class AuthService {
       extensionless.push(extensionless0[0]);
     }
     const realimage: number = extensionless.indexOf(id);
-    return {imagedata: fs.readFileSync(path.join('images', data0[realimage])), extension: path.extname(data0[realimage]).split('.')[1]};
+    return {
+      imagedata: fs.readFileSync(path.join('images', data0[realimage])),
+      extension: path.extname(data0[realimage]).split('.')[1],
+    };
   }
 
   update(id: number, updateAuthDto: UpdateAuthDto) {

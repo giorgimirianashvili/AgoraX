@@ -22,6 +22,7 @@ model user {
   email String @unique
   bio String
   password String
+  profile_pic String
   posts_id String[]
   political_party String[]
   groups String[]
@@ -36,7 +37,26 @@ model post {
   text String
   owner String
   ideology String
+  media String[]
   tags String[]
   isAnonymous Boolean
   sources String[]
+}
+
+
+model group { 
+  id    String    @id @default(uuid()) @db.Uuid() // For UUID
+  identifier String @unique
+  name String
+  description String
+  ideology String
+  under_political_party Boolean
+  owner_political_party String
+  owner String
+  tags String
+  members String
+  posts_id String
+  profile_pic String
+  background_pic String
+
 }

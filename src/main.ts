@@ -22,17 +22,18 @@ async function bootstrap() {
   //   }
   // });]
   // await app.register(require('@fastify/cookie'))
-  // await app.register(cookie)
+  // await app.register(cookie);
 
-  app.useGlobalPipes(new ValidationPipe({transform: true}));
+  app.useGlobalPipes(new ValidationPipe({ transform: true }));
   console.log(path.join(__dirname, '../..', 'images'));
-  app.useStaticAssets(path.join(__dirname, '../..', 'images'), {prefix: '/img/'})
+  app.useStaticAssets(path.join(__dirname, '../..', 'images'), {
+    prefix: '/img/',
+  });
   app.use(cookieParser());
   app.enableCors({
     origin: ['http://localhost:3001', 'http://localhost:3000'],
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     credentials: true,
-    
   });
   // Example middleware boilerplate
   // await app.startAllMicroservices();

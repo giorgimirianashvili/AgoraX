@@ -24,9 +24,7 @@ export class LoginService {
     private cs: ConfigService,
     @Inject('KEY_REG') private kr: ClientProxy,
   ) {}
-  async create(
-    createLoginDto: CreateLoginDto,
-  ): Promise<
+  async create(createLoginDto: CreateLoginDto): Promise<
     | {
         success: boolean;
         message: string;
@@ -69,10 +67,7 @@ export class LoginService {
       }
       const res2 = this.enc.signWithPrivate(
         res0[0].id,
-        fs.readFileSync(
-          process.env.privpath ?? '',
-          'utf-8',
-        ),
+        fs.readFileSync(process.env.privpath ?? '', 'utf-8'),
         'hex',
       );
       if (createLoginDto.rememberme === false) {
@@ -87,10 +82,7 @@ export class LoginService {
       const res1 = this.jwts.sign(
         { payload: createLoginDto.email },
         {
-          privateKey: fs.readFileSync(
-            process.env.privpath ?? '',
-            'utf-8',
-          ),
+          privateKey: fs.readFileSync(process.env.privpath ?? '', 'utf-8'),
         },
       );
       const res5 = this.cs.get<string>('RAW_DATA');
@@ -105,10 +97,7 @@ export class LoginService {
       }
       const res4 = this.enc.signWithPrivate(
         res5,
-        fs.readFileSync(
-          process.env.privpath ?? '',
-          'utf-8',
-        ),
+        fs.readFileSync(process.env.privpath ?? '', 'utf-8'),
         'hex',
       );
 
@@ -124,8 +113,14 @@ export class LoginService {
         ),
       );
 
-      if(!res7){
-        return {success: false, message: "", accesstoken: "", auth_token: "", csrf: ""};
+      if (!res7) {
+        return {
+          success: false,
+          message: '',
+          accesstoken: '',
+          auth_token: '',
+          csrf: '',
+        };
       }
       return {
         success: true,

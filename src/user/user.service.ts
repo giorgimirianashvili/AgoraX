@@ -8,14 +8,19 @@ import { JwtService } from '@nestjs/jwt';
 export class UserService {
   constructor(
     private prismaservice: PrismaService,
-    private jwts: JwtService
-  ){}
-  async create(createUserDto: CreateUserDto, cookie: string): Promise<string | undefined> {
+    private jwts: JwtService,
+  ) {}
+  async create(
+    createUserDto: CreateUserDto,
+    cookie: string,
+  ): Promise<string | undefined> {
     console.log(cookie);
-    const decrypted  = this.jwts.decode(cookie);
+    const decrypted = this.jwts.decode(cookie);
     console.log(decrypted.payload);
-    const user = await this.prismaservice.user.findMany({where: {email: decrypted.payload}});
-    if(user.length === 0){
+    const user = await this.prismaservice.user.findMany({
+      where: { email: decrypted.payload },
+    });
+    if (user.length === 0) {
       return undefined;
     }
     return user[0].identifier;

@@ -29,5 +29,3 @@ services:
     restart: always
     ports:
       - '6377:6379'
-
-  

@@ -16,10 +16,7 @@ export class ProductsGuard implements CanActivate {
     }
     try {
       this.jwts.verify(cookies, {
-        publicKey: fs.readFileSync(
-          process.env.pubpath ?? '',
-          'utf-8',
-        ),
+        publicKey: fs.readFileSync(process.env.pubpath ?? '', 'utf-8'),
       });
       return true;
     } catch (error) {
