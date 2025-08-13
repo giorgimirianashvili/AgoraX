@@ -2,6 +2,7 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import * as cors from 'cors';
 // import { MicroserviceOptions, Transport } from '@nestjs/microservices';
+// Balls
 import { ValidationPipe } from '@nestjs/common';
 // import {
 //   FastifyAdapter,
@@ -41,3 +42,5 @@ async function bootstrap() {
 }
 
 bootstrap();
+
+// This code was fully written by Giorgi Mirianashvili
